@@ -51,6 +51,7 @@ backend/*.war
 backend/*.ear
 backend/build/
 backend/.gradle/
+backend/src/main/resources/static/
 
 # ==========================================
 # 4. Docker / Local Data

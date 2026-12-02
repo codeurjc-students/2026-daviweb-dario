@@ -1,5 +1,5 @@
 # Development commands. Run `make help` to list them.
-.PHONY: help db db-stop backend frontend test-backend test-frontend test-integration openapi
+.PHONY: help db db-stop backend frontend fullstack test-backend test-frontend test-integration openapi
 
 help:
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | sed 's/:.*## /\t/'
@@ -15,6 +15,12 @@ backend: db ## Start the database, then the Spring Boot backend on :8080
 
 frontend: ## Start the Angular dev server on :4200 (proxies /api to :8080)
 	cd frontend && npx ng serve
+
+fullstack: ## Build Angular and copy it into Spring's static folder (then use make backend)
+	cd frontend && npm run build
+	rm -rf backend/src/main/resources/static
+	mkdir -p backend/src/main/resources/static
+	cp -R frontend/dist/frontend/browser/. backend/src/main/resources/static/
 
 test-backend: ## Run all backend tests (needs Docker for Testcontainers)
 	cd backend && ./mvnw test

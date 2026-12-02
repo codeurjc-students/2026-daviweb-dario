@@ -38,6 +38,16 @@ Then open <http://localhost:4200>. The page lists the sample services. The API i
 
 The backend and the frontend keep running in their terminal until you press Ctrl+C. The database runs in the background; stop it with `make db-stop` (its data is kept in a Docker volume).
 
+### Serve the frontend from Spring (one port)
+
+The backend can serve the Angular build itself, as in the packaged application:
+
+1. `make fullstack` builds the frontend and copies it into `backend/src/main/resources/static/` (ignored by git).
+2. `make backend` starts the database and Spring.
+3. Open <http://localhost:8080>. The page and the API now share one origin, so no proxy is needed.
+
+Run `make fullstack` again after every frontend change; Spring only serves the last copied build.
+
 ### Configuration
 
 The backend reads its database settings from environment variables and falls back to local defaults, so no configuration is needed for development. To override them, copy `docker/.env.example` to `docker/.env`. Never commit the `.env` file.
