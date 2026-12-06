@@ -56,7 +56,8 @@ The backend reads its database settings from environment variables and falls bac
 
 | Command | What it runs | Needs |
 |---|---|---|
-| `make test-backend` | unit tests (Mockito), integration tests and system tests (Testcontainers, Rest Assured) | Docker running |
+| `make test-backend-unit` | backend unit tests (`*Test`, Mockito), run by Surefire | nothing else |
+| `make test-backend` | unit tests, then integration and system tests (`*IT`, run by Failsafe: Testcontainers, Rest Assured, Selenium), and the coverage report | Docker and Chrome; it builds the frontend first |
 | `make test-frontend` | unit tests (Vitest) with a fake API client | nothing else |
 | `make test-integration` | frontend integration tests against the real API | database and backend running |
 
@@ -64,7 +65,13 @@ What each kind of test proves:
 
 - **Unit:** one class works alone, with its dependencies replaced by fakes.
 - **Integration:** several layers work together against a real PostgreSQL started by Testcontainers (backend), or the API client works against the real backend (frontend).
-- **System:** the running application answers correctly over HTTP (`backend/src/test/java/es/urjc/code/daviweb/system/`).
+- **System:** the running application answers correctly over HTTP (Rest Assured) or through a real browser (Selenium), in `backend/src/test/java/es/urjc/code/daviweb/system/`.
+
+Backend test classes ending in `Test` are unit tests and run with `mvn test`. Classes ending in `IT` are integration and system tests and run with `mvn verify`. The Selenium test needs the Angular build in `backend/src/main/resources/static`, which `make test-backend` creates.
+
+### Coverage
+
+`make test-backend` also generates a JaCoCo report with the coverage of the unit and integration tests together. Open `backend/target/site/jacoco/index.html` in a browser. The report is not committed.
 
 Frontend integration specs end in `.integration.spec.ts`. They expect the sample data, so run them against a database that was loaded by the backend's startup.
 

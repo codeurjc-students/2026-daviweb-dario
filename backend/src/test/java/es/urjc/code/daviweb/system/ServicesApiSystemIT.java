@@ -16,7 +16,7 @@ import io.restassured.RestAssured;
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 @ActiveProfiles("test")
 @Import(TestcontainersConfiguration.class)
-public class ServicesApiSystemTest {
+public class ServicesApiSystemIT {
     @LocalServerPort
     private int port;
 

@@ -16,7 +16,7 @@ import es.urjc.code.daviweb.model.SalonService;
 @SpringBootTest
 @ActiveProfiles("test")
 @Import(TestcontainersConfiguration.class)
-class CatalogServiceIntegrationTest {
+class CatalogServiceIT {
 
     @Autowired
     private CatalogService catalogService;
