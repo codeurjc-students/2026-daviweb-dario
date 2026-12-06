@@ -1,5 +1,5 @@
 # Development commands. Run `make help` to list them.
-.PHONY: help db db-stop backend frontend fullstack test-backend test-frontend test-integration openapi
+.PHONY: help db db-stop backend frontend fullstack test-backend-unit test-backend test-frontend test-integration openapi
 
 help:
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | sed 's/:.*## /\t/'
@@ -22,8 +22,11 @@ fullstack: ## Build Angular and copy it into Spring's static folder (then use ma
 	mkdir -p backend/src/main/resources/static
 	cp -R frontend/dist/frontend/browser/. backend/src/main/resources/static/
 
-test-backend: ## Run all backend tests (needs Docker for Testcontainers)
+test-backend-unit: ## Run only the backend unit tests (fast, no Docker)
 	cd backend && ./mvnw test
+
+test-backend: fullstack ## Run all backend tests and the coverage report (needs Docker and Chrome)
+	cd backend && ./mvnw verify
 
 test-frontend: ## Run the frontend unit tests (no backend needed)
 	cd frontend && npm run test:unit
