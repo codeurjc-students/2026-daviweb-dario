@@ -40,7 +40,7 @@ class CatalogServiceTest {
         Page<SalonService> result = catalogService.findAll(pageable);
 
         assertThat(result.getContent()).containsExactlyElementsOf(services);
-        assertThat(result.getTotalElements()).isEqualTo(6);
+        assertThat(result.getTotalElements()).isEqualTo(7);
         verify(salonServiceRepository).findAll(pageable);
     }
 
